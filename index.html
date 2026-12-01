@@ -236,6 +236,53 @@
   .done input:checked::after{transform:rotate(-45deg) translateY(-1px) scale(1)}
   .done input:checked ~ span{color:var(--ink-3);text-decoration:line-through;text-decoration-thickness:1px}
 
+  /* job accordion */
+  .job__head{
+    display:block;width:100%;margin:0;padding:0;
+    font:inherit;color:inherit;text-align:left;
+    background:none;border:0;cursor:pointer;
+  }
+  .job__head:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:10px}
+  .job__head .card__title{display:block}
+  .job__head .card__meta{display:block}
+  .job__right{margin-left:auto;display:flex;align-items:center;gap:6px}
+  .job__right .cd{margin-left:0}
+  .job__chev{
+    flex:0 0 auto;width:24px;height:24px;border-radius:8px;
+    display:grid;place-items:center;background:#F1EBDC;color:var(--ink-2);
+    font-size:12px;line-height:1;font-weight:800;
+    transition:transform .2s ease,background .2s ease,color .2s ease;
+  }
+  .job.is-open .job__chev{transform:rotate(180deg);background:var(--green-soft);color:#2C7A50}
+  .job__hint{display:block;margin-top:7px;font-size:11px;font-weight:700;color:var(--ink-3)}
+  .job.is-open .job__hint{display:none}
+  .job.is-open{border-color:#DDD2B8}
+  .job__detail{
+    margin-top:12px;padding:12px 12px 11px;border-radius:14px;
+    background:var(--card-2);border:1px solid var(--line-2);
+    box-shadow:inset 0 1px 0 #fff;animation:rise .22s ease both;
+  }
+  .job__detail[hidden]{display:none}
+  .spec{display:grid;gap:9px;margin:0}
+  .spec>div{display:grid;grid-template-columns:70px 1fr;gap:9px;align-items:start}
+  .spec dt{
+    font-size:10.5px;font-weight:800;line-height:1.25;color:#2C7A50;
+    background:var(--green-soft);border-radius:7px;padding:4px 5px;text-align:center;
+  }
+  .spec dd{margin:0;font-size:12.3px;line-height:1.5;color:#4C574C;word-break:keep-all}
+  .spec dd b{color:var(--ink);font-weight:800}
+  .job__link{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    margin-top:12px;min-height:44px;padding:11px 12px;border-radius:12px;
+    background:var(--ink);color:#FFF9EC;font-size:12.5px;font-weight:800;text-decoration:none;
+    transition:transform .16s ease,background .16s ease;
+  }
+  .job__link:active{transform:scale(.99)}
+  .job__link--soft{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .grouphead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:6px 2px 0;padding-top:12px;border-top:1px dashed var(--line)}
+  .grouphead span:first-child{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+  .grouphead__sub{font-size:11.5px;color:var(--ink-3)}
+
   /* schedule rows */
   .rows{display:grid;gap:0;margin:2px -2px 0}
   .row{display:flex;align-items:center;gap:11px;padding:11px 2px;border-top:1px dashed var(--line-2)}
@@ -328,7 +375,7 @@
 <header class="topbar">
   <div class="topbar__in">
     <div class="brand"><span class="brand__mark">🗂️</span>류주 비서실</div>
-    <div class="stamp"><span class="pulse"></span><span>업데이트 12/01 09:05</span></div>
+    <div class="stamp"><span class="pulse"></span><span>업데이트 12/01 14:20</span></div>
   </div>
 </header>
 
@@ -501,7 +548,7 @@
 
   <!-- ============ TABS ============ -->
   <div class="tabs" role="tablist" aria-label="비서실 항목">
-    <button class="tab is-active" role="tab" id="tab-job" aria-controls="panel-job" aria-selected="true" data-tab="job"><span>📌</span>구직<span class="tab__n">4</span></button>
+    <button class="tab is-active" role="tab" id="tab-job" aria-controls="panel-job" aria-selected="true" data-tab="job"><span>📌</span>구직<span class="tab__n">9</span></button>
     <button class="tab" role="tab" id="tab-win" aria-controls="panel-win" aria-selected="false" tabindex="-1" data-tab="win"><span>🎁</span>당첨<span class="tab__n">8</span></button>
     <button class="tab" role="tab" id="tab-money" aria-controls="panel-money" aria-selected="false" tabindex="-1" data-tab="money"><span>💰</span>포인트<span class="tab__n">4</span></button>
     <button class="tab" role="tab" id="tab-delivery" aria-controls="panel-delivery" aria-selected="false" tabindex="-1" data-tab="delivery"><span>📦</span>반품<span class="tab__n">2</span></button>
@@ -514,62 +561,243 @@
     <section class="panel is-active" id="panel-job" role="tabpanel" aria-labelledby="tab-job" data-panel="job">
       <div class="panel__head">
         <span class="panel__title">📌 구직 &amp; 오늘 마감</span>
-        <div class="progress"><span class="progress__bar"><i></i></span><span class="ptxt">0 / 4</span></div>
+        <div class="progress"><span class="progress__bar"><i></i></span><span class="ptxt">0 / 9</span></div>
       </div>
       <div class="grid">
 
-        <article class="card card--urgent">
-          <div class="card__top">
-            <span class="tag tag--urgent">오늘 마감</span>
-            <span class="cd" data-until="2026-12-01T18:00:00+09:00" data-past="접수 종료">18:00</span>
-          </div>
-          <h2 class="card__title">송도행복마을돌봄터</h2>
-          <p class="card__meta">돌봄교사 · 반일제 · 월 <span class="money">129만 원</span></p>
+        <article class="card card--urgent job">
+          <button class="job__head" type="button" aria-expanded="false" aria-controls="jd-songdo">
+            <span class="card__top">
+              <span class="tag tag--urgent">오늘 마감</span>
+              <span class="job__right"><span class="cd" data-until="2026-12-01T18:00:00+09:00" data-past="접수 종료">18:00</span><span class="job__chev" aria-hidden="true">⌄</span></span>
+            </span>
+            <span class="card__title">송도행복마을돌봄터</span>
+            <span class="card__meta">돌봄교사 · 반일제 · 월 <span class="money">129.5만 원</span></span>
+            <span class="job__hint">눌러서 근무조건 · 원문 링크 보기</span>
+          </button>
           <ul class="bullets">
             <li class="warn">오늘(12/1) 18:00까지만 접수</li>
           </ul>
+          <div class="job__detail" id="jd-songdo" hidden>
+            <dl class="spec">
+              <div><dt>근무조건<br>·급여</dt><dd>반일제 · 주 5일 20시간(14:00~19:00 중 4시간, 휴게 30분)<br>월 <b>1,295,000원</b>(4대보험 사업자부담·퇴직적립금 포함) · 계약 2026.12~2027.6(연장 검토)<br>근무지 남구 송도동 254-104, 1층</dd></div>
+              <div><dt>자격요건</dt><dd>만 19세 이상 · 공고일 기준 포항시 주민등록<br>사회복지사 1·2급 / 보육교사 1·2급 / 교사 / 청소년지도사 <b>중 1개</b>면 지원 가능 · 경력 무관</dd></div>
+              <div><dt>접수방법<br>·마감</dt><dd>이메일 <b>hans201469@naver.com</b> 또는 우편((사)효실천 사무국, 남구 희망대로 811-1 2층)<br><b>12/1(화) 18:00 마감</b> · 고용24 입사지원은 불가</dd></div>
+              <div><dt>간단 사항</dt><dd>지원자 1명(12/1 06:00 기준) · 서류 발표 12/1 → 면접·최종 12/2, 모두 개별 통지<br>문의 054-727-5800</dd></div>
+            </dl>
+            <a class="job__link" href="https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K141112611180006&amp;infoTypeCd=VALIDATION&amp;infoTypeGroup=tb_workinfoworknet" target="_blank" rel="noopener">공고 보러가기 ↗</a>
+          </div>
           <label class="done"><input type="checkbox" data-key="job-songdo"><span>지원 완료</span></label>
         </article>
 
-        <article class="card">
-          <div class="card__top">
-            <span class="tag tag--green">12/7 마감</span>
-            <span class="cd" data-until="2026-12-07T18:00:00+09:00" data-past="마감 지남">D-6</span>
-          </div>
-          <h2 class="card__title">포항시 아동복지교사</h2>
-          <p class="card__meta">전일제 월 <span class="money">140만 원</span> / 시간제 월 <span class="money">71만 원</span></p>
+        <article class="card job">
+          <button class="job__head" type="button" aria-expanded="false" aria-controls="jd-childteacher">
+            <span class="card__top">
+              <span class="tag tag--green">12/7 마감</span>
+              <span class="job__right"><span class="cd" data-until="2026-12-07T18:00:00+09:00" data-past="마감 지남">D-6</span><span class="job__chev" aria-hidden="true">⌄</span></span>
+            </span>
+            <span class="card__title">포항시 아동복지교사</span>
+            <span class="card__meta">전일제 월 <span class="money">140만 원</span> / 시간제 월 <span class="money">71만 원</span></span>
+            <span class="job__hint">눌러서 근무조건 · 원문 링크 보기</span>
+          </button>
           <ul class="bullets">
             <li>12/7(월) 등기 소인 마감 — 우체국 소인이 기준이에요</li>
             <li>급여는 전일제·시간제로 나뉘어요</li>
           </ul>
+          <div class="job__detail" id="jd-childteacher" hidden>
+            <dl class="spec">
+              <div><dt>근무조건<br>·급여</dt><dd>전일제 주 5일 5시간 <b>월 1,400,000원</b>+퇴직금 / 시간제 주 3일 4시간 <b>월 710,000원</b><br>계약 2027.1.1~12.31 · 지역아동센터 64개소 중 1~2개소 파견</dd></div>
+              <div><dt>자격요건</dt><dd>만 19세 이상 · 분야별 지도 가능자(학습·영어·독서·한자·장애아동·미술)<br>성범죄·아동학대 이력 없음 · 자격증 인정 범위에 사회복지사 2급 이상 포함</dd></div>
+              <div><dt>접수방법<br>·마감</dt><dd><b>등기우편만</b> — 다른 형태로 내면 무통보 무효 · <b>12/7(월) 소인 유효</b><br>접수처 포항시청 4층 복지국 교육청소년과</dd></div>
+              <div><dt>간단 사항</dt><dd>서류합격 12/11 문자 → 면접 12/18 → 최종 12/22<br>다함께돌봄센터 1호점과 중복 지원 불가 · 문의 054-270-3046</dd></div>
+            </dl>
+            <a class="job__link" href="https://www.pohang.go.kr/economy/saeol/gosi/view.do?notAncmtMgtNo=76774&amp;mid=0101000000" target="_blank" rel="noopener">공고 보러가기 ↗</a>
+          </div>
           <label class="done"><input type="checkbox" data-key="job-childteacher"><span>지원 완료</span></label>
         </article>
 
-        <article class="card">
-          <div class="card__top">
-            <span class="tag tag--blue">12/11 마감</span>
-            <span class="cd" data-until="2026-12-11T18:00:00+09:00" data-past="마감 지남">D-10</span>
-          </div>
-          <h2 class="card__title">다함께돌봄센터 1호점</h2>
-          <p class="card__meta">구룡포 · 월 <span class="money">161.3만 원</span></p>
+        <article class="card job">
+          <button class="job__head" type="button" aria-expanded="false" aria-controls="jd-dahamkke">
+            <span class="card__top">
+              <span class="tag tag--blue">12/11 마감</span>
+              <span class="job__right"><span class="cd" data-until="2026-12-11T18:00:00+09:00" data-past="마감 지남">D-10</span><span class="job__chev" aria-hidden="true">⌄</span></span>
+            </span>
+            <span class="card__title">다함께돌봄센터 1호점</span>
+            <span class="card__meta">구룡포 · 월 <span class="money">161.3만 원</span></span>
+            <span class="job__hint">눌러서 근무조건 · 원문 링크 보기</span>
+          </button>
           <ul class="bullets">
             <li>12/11(금) 방문 접수 마감</li>
             <li class="warn">아동복지교사와 중복 지원 불가 — 하나만 골라야 해요</li>
           </ul>
+          <div class="job__detail" id="jd-dahamkke" hidden>
+            <dl class="spec">
+              <div><dt>근무조건<br>·급여</dt><dd>돌봄선생님(반일제) 2명 · 주 5일 15:00~19:30(4시간)<br>월 <b>1,613,000원</b> · 계약 2027.1.1~12.31<br>근무지 남구 구룡포읍 호미로 193, 2층(구룡포꾸러기마을돌봄터)</dd></div>
+              <div><dt>자격요건</dt><dd>사회복지사 1·2급 / 보육교사 1·2급 / 유·초·중등 교사 / 청소년지도사 <b>중 1개</b><br>경력 요건 없음 · 공고일 기준 포항시 주민등록</dd></div>
+              <div><dt>접수방법<br>·마감</dt><dd><b>방문 접수만</b> — 포항시청 4층 교육청소년과, 평일 09:00~18:00(12~13시 제외)<br>12/1~<b>12/11(금)</b></dd></div>
+              <div><dt>간단 사항</dt><dd>서류 12/15 → 면접 12/17 → 최종 12/21<br>아동복지교사와 중복 지원 불가 · 문의 054-270-3047</dd></div>
+            </dl>
+            <a class="job__link" href="https://www.pohang.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=76698&amp;mid=0202020000" target="_blank" rel="noopener">공고 보러가기 ↗</a>
+          </div>
           <label class="done"><input type="checkbox" data-key="job-dahamkke"><span>지원 완료</span></label>
         </article>
 
-        <article class="card card--muted">
-          <div class="card__top">
-            <span class="tag tag--gray">결과 대기</span>
-            <span class="tag tag--green">접수 완료</span>
-          </div>
-          <h2 class="card__title">우현풍림마을돌봄터</h2>
-          <p class="card__meta">서류 접수 완료 · 결과 기다리는 중</p>
+        <article class="card card--muted job">
+          <button class="job__head" type="button" aria-expanded="false" aria-controls="jd-woohyun">
+            <span class="card__top">
+              <span class="tag tag--gray">결과 대기</span>
+              <span class="tag tag--green">접수 완료</span>
+              <span class="job__right"><span class="job__chev" aria-hidden="true">⌄</span></span>
+            </span>
+            <span class="card__title">우현풍림마을돌봄터</span>
+            <span class="card__meta">서류 접수 완료 · 결과 기다리는 중</span>
+            <span class="job__hint">눌러서 근무조건 · 센터 정보 보기</span>
+          </button>
           <ul class="bullets">
             <li>추가로 할 일은 없어요 — 연락만 기다리면 돼요</li>
           </ul>
+          <div class="job__detail" id="jd-woohyun" hidden>
+            <dl class="spec">
+              <div><dt>근무조건<br>·급여</dt><dd>반일제 · 주 5일 1일 4시간(학기중 13:00~19:00 / 방학중 09:00~18:00)<br>월 <b>1,295,000원</b> · 계약 2027.1.1~12.31<br>근무지 북구 우창동로 71, 우현풍림아이원 지하 2층</dd></div>
+              <div><dt>자격요건</dt><dd>모집직종 사회복지사(학력·경력 무관) — 사회복지사 2급으로 요건 충족</dd></div>
+              <div><dt>접수방법<br>·마감</dt><dd>이메일 modoo6066@hanmail.net · 접수 11/10~<b>11/24 마감</b> · 면접 11/25 이후</dd></div>
+              <div><dt>간단 사항</dt><dd>11/20 서류 접수 완료 · 서류 합격자에게만 개별 연락(전화·문자)<br>불합격이면 연락이 오지 않아요 · 문의 054-232-2227</dd></div>
+            </dl>
+            <a class="job__link job__link--soft" href="https://www.pohang.go.kr/dept/contents.do?mid=0107030200" target="_blank" rel="noopener">센터 정보 보기 ↗</a>
+          </div>
           <label class="done"><input type="checkbox" data-key="job-woohyun"><span>확인함</span></label>
+        </article>
+
+        <div class="grouphead span2">
+          <span>🗂 그 밖에 열려 있는 공고</span>
+          <span class="grouphead__sub">지금 지원 가능한 5곳 · 눌러서 조건 확인</span>
+        </div>
+
+        <article class="card job">
+          <button class="job__head" type="button" aria-expanded="false" aria-controls="jd-yeowoori">
+            <span class="card__top">
+              <span class="tag tag--green">채용시까지</span>
+              <span class="job__right"><span class="cd cd--calm">상시</span><span class="job__chev" aria-hidden="true">⌄</span></span>
+            </span>
+            <span class="card__title">예우리 생활지도원</span>
+            <span class="card__meta">남구 동해면 · 월 <span class="money">230만 원</span>↑ + 상여 120%</span>
+            <span class="job__hint">눌러서 근무조건 · 원문 링크 보기</span>
+          </button>
+          <ul class="bullets">
+            <li>사회복지사 2급 필수 · 운전면허 1종은 우대라 2종으로도 지원 가능</li>
+          </ul>
+          <div class="job__detail" id="jd-yeowoori" hidden>
+            <dl class="spec">
+              <div><dt>근무조건<br>·급여</dt><dd>육아휴직 대체 12개월 · 주 5일 40시간 2교대(주 09:00~18:00 / 야 18:00~09:00, 협의)<br>월 <b>230만 원 이상</b> + 상여 별도 120% · 평가 후 정규직 전환 검토<br>근무지 남구 동해면 금광로 79</dd></div>
+              <div><dt>자격요건</dt><dd><b>사회복지사 2급 필수</b> · 자동차운전면허 1종 보통은 우대(2종으로도 지원 가능) · 경력·학력 무관</dd></div>
+              <div><dt>접수방법<br>·마감</dt><dd>이메일 접수(주소는 고용24 로그인 후 확인) · <b>채용시까지</b>(표기 12/31)</dd></div>
+              <div><dt>간단 사항</dt><dd>지원자 0명(11/27 기준) · 남자 장애인 케어와 활동지원 직무<br>사무국장 054-716-1616</dd></div>
+            </dl>
+            <a class="job__link" href="https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K141112611260014&amp;infoTypeCd=VALIDATION&amp;infoTypeGroup=tb_workinfoworknet" target="_blank" rel="noopener">공고 보러가기 ↗</a>
+          </div>
+          <label class="done"><input type="checkbox" data-key="job-yeowoori"><span>지원 완료</span></label>
+        </article>
+
+        <article class="card job">
+          <button class="job__head" type="button" aria-expanded="false" aria-controls="jd-ymca">
+            <span class="card__top">
+              <span class="tag tag--blue">12/11 마감</span>
+              <span class="job__right"><span class="cd" data-until="2026-12-11T17:00:00+09:00" data-past="마감 지남">D-10</span><span class="job__chev" aria-hidden="true">⌄</span></span>
+            </span>
+            <span class="card__title">포항YMCA 전담 사회복지사</span>
+            <span class="card__meta">노인맞춤돌봄 · 5명 · 월 <span class="money">228~263만 원</span></span>
+            <span class="job__hint">눌러서 근무조건 · 원문 링크 보기</span>
+          </button>
+          <ul class="bullets">
+            <li>사회복지사 + 운전면허 2종 보통 둘 다 필수 — 둘 다 갖고 계세요</li>
+          </ul>
+          <div class="job__detail" id="jd-ymca" hidden>
+            <dl class="spec">
+              <div><dt>근무조건<br>·급여</dt><dd>주 5일 40시간 09:00~18:00<br>월 <b>228~263만 원</b> + 상여 별도 40%<br>근무지 북구 서동로 76(신흥동)</dd></div>
+              <div><dt>자격요건</dt><dd><b>사회복지사 필수 + 자동차운전면허 2종 보통 필수</b> · 경력 무관 · 고졸~대졸(4년)</dd></div>
+              <div><dt>접수방법<br>·마감</dt><dd>이메일 접수 · <b>12/11(금) 17:00 마감</b></dd></div>
+              <div><dt>간단 사항</dt><dd>5명 모집 · 지원자 0명(11/28 기준)<br>담당 오은화 054-246-1718</dd></div>
+            </dl>
+            <a class="job__link" href="https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K141112611270045&amp;infoTypeCd=VALIDATION&amp;infoTypeGroup=tb_workinfoworknet" target="_blank" rel="noopener">공고 보러가기 ↗</a>
+          </div>
+          <label class="done"><input type="checkbox" data-key="job-ymca"><span>지원 완료</span></label>
+        </article>
+
+        <article class="card job">
+          <button class="job__head" type="button" aria-expanded="false" aria-controls="jd-family">
+            <span class="card__top">
+              <span class="tag tag--blue">12/11 마감</span>
+              <span class="job__right"><span class="cd" data-until="2026-12-11T17:00:00+09:00" data-past="마감 지남">D-10</span><span class="job__chev" aria-hidden="true">⌄</span></span>
+            </span>
+            <span class="card__title">포항시가족센터 아이돌봄 전담</span>
+            <span class="card__meta">육아휴직 대체 · 월 <span class="money">223만 원</span> 이상</span>
+            <span class="job__hint">눌러서 근무조건 · 원문 링크 보기</span>
+          </button>
+          <ul class="bullets">
+            <li>아이를 직접 돌보지 않고 행정·민원 위주예요</li>
+            <li class="warn">접수는 방문만 — 평일 낮에 시청 방문이 필요해요</li>
+          </ul>
+          <div class="job__detail" id="jd-family" hidden>
+            <dl class="spec">
+              <div><dt>근무조건<br>·급여</dt><dd>육아휴직 대체 · 주 5일 40시간 09:00~18:00<br>월 <b>223만 원 이상</b><br>근무지 남구 희망대로 1297, 3층(송도동)</dd></div>
+              <div><dt>자격요건</dt><dd><b>사회복지사 필수</b>(보육교사 우대) · 경력 무관 · 대졸(2~3년)~석사</dd></div>
+              <div><dt>접수방법<br>·마감</dt><dd><b>방문 접수만</b> · <b>12/11(금) 17:00 마감</b></dd></div>
+              <div><dt>간단 사항</dt><dd>아이돌보미·이용자 관리, 시스템 행정 위주(아동 직접 케어 없음)<br>지원자 0명(11/28 기준) · 담당 054-244-9702</dd></div>
+            </dl>
+            <a class="job__link" href="https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K141112611270043&amp;infoTypeCd=VALIDATION&amp;infoTypeGroup=tb_workinfoworknet" target="_blank" rel="noopener">공고 보러가기 ↗</a>
+          </div>
+          <label class="done"><input type="checkbox" data-key="job-family"><span>지원 완료</span></label>
+        </article>
+
+        <article class="card job">
+          <button class="job__head" type="button" aria-expanded="false" aria-controls="jd-hyundai">
+            <span class="card__top">
+              <span class="tag tag--blue">12/31 마감</span>
+              <span class="job__right"><span class="cd" data-until="2026-12-31T23:59:00+09:00" data-past="마감 지남">D-30</span><span class="job__chev" aria-hidden="true">⌄</span></span>
+            </span>
+            <span class="card__title">포항현대주간보호센터 사회복지사</span>
+            <span class="card__meta">정규직 · 주 40시간 · 월 <span class="money">215만 원</span> 이상</span>
+            <span class="job__hint">눌러서 근무조건 · 원문 링크 보기</span>
+          </button>
+          <ul class="bullets">
+            <li>정규직이고 마감이 한 달 뒤라 급하지 않아요</li>
+            <li>운전면허 소지자 조건 — 2종도 해당돼요</li>
+          </ul>
+          <div class="job__detail" id="jd-hyundai" hidden>
+            <dl class="spec">
+              <div><dt>근무조건<br>·급여</dt><dd>정규직(기간의 정함 없음) · 주 5일 40시간 08:00~17:00(협의, 월~토 중 5일)<br>월 <b>215만 원 이상</b>(약 2,156,880원) · 퇴직금<br>근무지 북구 새천년대로631번길 17-25(용흥동)</dd></div>
+              <div><dt>자격요건</dt><dd><b>사회복지사 자격증 + 운전면허 소지자</b> · 경력·학력 무관 · 치매전문교육 이수자 우대</dd></div>
+              <div><dt>접수방법<br>·마감</dt><dd>고용24 입사지원 또는 이메일 · <b>12/31(목) 24:00 마감</b> · 제출 이력서·경력증명서</dd></div>
+              <div><dt>간단 사항</dt><dd>이용자 상담·프로그램 기획·기록 관리·송영 업무<br>지원자 5명(11/27 기준) · 담당 이수연 054-272-0788</dd></div>
+            </dl>
+            <a class="job__link" href="https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K141112611250040&amp;infoTypeCd=VALIDATION&amp;infoTypeGroup=tb_workinfoworknet" target="_blank" rel="noopener">공고 보러가기 ↗</a>
+          </div>
+          <label class="done"><input type="checkbox" data-key="job-hyundai"><span>지원 완료</span></label>
+        </article>
+
+        <article class="card job">
+          <button class="job__head" type="button" aria-expanded="false" aria-controls="jd-gbws">
+            <span class="card__top">
+              <span class="tag tag--amber">12/8 마감</span>
+              <span class="job__right"><span class="cd" data-until="2026-12-08T18:00:00+09:00" data-past="마감 지남">D-7</span><span class="job__chev" aria-hidden="true">⌄</span></span>
+            </span>
+            <span class="card__title">경북시각장애인복지관 전담인력</span>
+            <span class="card__meta">활동지원사업 · 연봉 <span class="money">2,800만 원</span></span>
+            <span class="job__hint">눌러서 근무조건 · 원문 링크 보기</span>
+          </button>
+          <ul class="bullets">
+            <li>기관 지정 양식을 안 쓰면 서류전형에서 빠져요 — 홈페이지 양식으로 준비</li>
+          </ul>
+          <div class="job__detail" id="jd-gbws" hidden>
+            <dl class="spec">
+              <div><dt>근무조건<br>·급여</dt><dd>육아휴직 대체 1년(2026.12.21~2027.12.20) · 주 5일 09:00~18:00<br>보수는 보건복지부 인건비 가이드라인(고용24 표기 연봉 <b>2,800만 원</b>)<br>근무지 남구 섬안로 175</dd></div>
+              <div><dt>자격요건</dt><dd><b>사회복지사 2급 이상</b>(자격예정자 불가) + <b>운전면허 소지·실제 운전 가능</b><br>만 60세 미만 · 경력 무관</dd></div>
+              <div><dt>접수방법<br>·마감</dt><dd>방문·우편(마감일 도착분)·사람인 온라인 · <b>12/8(화) 18:00 마감</b><br><b>기관 지정 양식 필수</b> — 미사용 시 서류전형 제외</dd></div>
+              <div><dt>간단 사항</dt><dd>장애인활동지원사업 운영·이용자 상담·활동지원사 관리 등 사업·행정 위주<br>서류 12/9 → 면접·최종 12/10 · 문의 054-253-5900</dd></div>
+            </dl>
+            <a class="job__link" href="https://matchingbank.career.co.kr/jobs/view.asp?id_num=19394976" target="_blank" rel="noopener">공고 보러가기 ↗</a>
+          </div>
+          <label class="done"><input type="checkbox" data-key="job-gbws"><span>지원 완료</span></label>
         </article>
 
       </div>
@@ -795,7 +1023,7 @@
             <span class="cd cd--calm" data-until="2026-12-02T03:00:00+09:00" data-past="실행 중">다음 실행</span>
           </div>
           <h2 class="card__title">잠든 사이에 챙겨 두는 것들</h2>
-          <p class="card__meta">마지막 업데이트 <b>2026-12-01 09:05 KST</b></p>
+          <p class="card__meta">마지막 업데이트 <b>2026-12-01 14:20 KST</b></p>
           <div class="routine">
             <div class="routine__row"><span class="routine__ic">🛒</span><div><div class="routine__t">G마켓 출석 체크</div><div class="routine__s">매일 첫 출석 적립</div></div><span class="routine__ok">자동</span></div>
             <div class="routine__row"><span class="routine__ic">💚</span><div><div class="routine__t">네이버페이 적립</div><div class="routine__s">클릭·방문만으로 쌓이는 것만</div></div><span class="routine__ok">자동</span></div>
@@ -812,7 +1040,7 @@
   </div>
 
   <p class="foot">
-    <b>류주 비서실</b> · 마지막 업데이트 2026-12-01 09:05 KST<br>
+    <b>류주 비서실</b> · 마지막 업데이트 2026-12-01 14:20 KST<br>
     홈 화면에 추가하면 앱처럼 열려요 · 공유 &gt; 홈 화면에 추가
   </p>
 </main>
@@ -951,6 +1179,29 @@
     });
   }
   paintAll();
+
+  /* ---- job accordion: 공고를 누르면 상세가 펼쳐짐 ---- */
+  Array.prototype.forEach.call(document.querySelectorAll('.job'), function(card){
+    var btn = card.querySelector('.job__head');
+    var detail = card.querySelector('.job__detail');
+    if(!btn || !detail) return;
+    function setOpen(open){
+      card.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(open) detail.removeAttribute('hidden');
+      else detail.setAttribute('hidden', '');
+    }
+    btn.addEventListener('click', function(){
+      setOpen(btn.getAttribute('aria-expanded') !== 'true');
+    });
+    card.addEventListener('click', function(e){
+      if(e.target.closest('a, label, input, button')) return;
+      setOpen(btn.getAttribute('aria-expanded') !== 'true');
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.job__link'), function(a){
+    a.addEventListener('click', function(e){ e.stopPropagation(); });
+  });
 
   /* tab badges = number of cards in each panel */
   tabs.forEach(function(t){
