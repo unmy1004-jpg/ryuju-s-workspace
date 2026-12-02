@@ -338,6 +338,16 @@
   .ipo__date--done{background:var(--green-soft);color:#2C7A50}
   .ipo__date--next{background:var(--amber-soft);color:#8A5C10}
 
+  /* 공모주 3단계 일정: 청약 → 환불 → 상장 */
+  .ipo__sched{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 2px}
+  .ipo__step{border:1px solid var(--line-2);border-radius:11px;padding:8px 4px;text-align:center;background:#fff}
+  .ipo__step--done{background:var(--green-soft);border-color:transparent}
+  .ipo__step--hot{background:var(--amber-soft);border-color:transparent}
+  .ipo__step-k{display:block;font-size:10px;font-weight:800;color:var(--ink-3)}
+  .ipo__step-d{display:block;margin-top:2px;font-size:12.5px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .ipo__step--done .ipo__step-k,.ipo__step--done .ipo__step-d{color:#2C7A50}
+  .ipo__step--hot .ipo__step-k,.ipo__step--hot .ipo__step-d{color:#8A5C10}
+
   .routine{display:grid;gap:9px;margin-top:4px}
   .routine__row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line-2);border-radius:13px;padding:10px 12px}
   .routine__ic{width:26px;height:26px;border-radius:9px;background:var(--green-soft);display:grid;place-items:center;font-size:13px;flex:0 0 auto}
@@ -384,7 +394,7 @@
 <header class="topbar">
   <div class="topbar__in">
     <div class="brand"><span class="brand__mark">🗂️</span>류주 비서실</div>
-    <div class="stamp"><span class="pulse"></span><span>업데이트 12/02 12:30</span></div>
+    <div class="stamp"><span class="pulse"></span><span>업데이트 12/02 12:35</span></div>
   </div>
 </header>
 
@@ -1039,18 +1049,23 @@
 
         <article class="card span2">
           <div class="card__top">
-            <span class="tag tag--green">균등 청약 완료</span>
+            <span class="tag tag--green">균등 2계좌 완료</span>
             <span class="tag tag--gray">신영증권</span>
             <span class="tag tag--blue">12/11 상장</span>
           </div>
           <h2 class="card__title">엔키화이트햇</h2>
           <p class="card__meta">모의해킹 보안 · 공모가 <b>16,500원</b> · 기관 경쟁률 <b>933.57 : 1</b></p>
+          <div class="ipo__sched" aria-label="청약·환불·상장 일정">
+            <div class="ipo__step ipo__step--done"><span class="ipo__step-k">청약일</span><span class="ipo__step-d">12/1~2</span></div>
+            <div class="ipo__step ipo__step--hot"><span class="ipo__step-k">환불일</span><span class="ipo__step-d">12/4 금</span></div>
+            <div class="ipo__step"><span class="ipo__step-k">상장일</span><span class="ipo__step-d">12/11 금</span></div>
+          </div>
           <div class="rows">
             <div class="row">
               <div class="ipo__date ipo__date--done">12/1~2</div>
               <div class="row__body">
                 <div class="row__name">일반청약</div>
-                <div class="row__desc">균등 배정으로 청약 완료</div>
+                <div class="row__desc">2계좌 모두 균등 배정으로 청약 완료</div>
               </div>
               <div class="row__state">완료</div>
             </div>
@@ -1152,7 +1167,7 @@
   </div>
 
   <p class="foot">
-    <b>류주 비서실</b> · 마지막 업데이트 2026-12-02 12:30 KST<br>
+    <b>류주 비서실</b> · 마지막 업데이트 2026-12-02 12:35 KST<br>
     홈 화면에 추가하면 앱처럼 열려요 · 공유 &gt; 홈 화면에 추가
   </p>
 </main>
