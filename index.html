@@ -318,6 +318,31 @@
   .delta{font-size:11.5px;font-weight:800;color:var(--green);background:var(--green-soft);border-radius:7px;padding:2px 7px;margin-left:auto}
   .delta--wait{color:#8A5C10;background:var(--amber-soft)}
 
+  /* cumulative tally (누적 신청 요약) */
+  .tally__head{display:flex;align-items:flex-end;gap:10px;margin:9px 0 0}
+  .tally__num{display:flex;align-items:baseline;gap:3px;font-variant-numeric:tabular-nums}
+  .tally__num b{font-size:38px;font-weight:900;letter-spacing:-.045em;line-height:1;color:var(--ink)}
+  .tally__num span{font-size:13px;font-weight:800;color:var(--ink-3)}
+  .tally__cap{margin-left:auto;font-size:11.5px;line-height:1.45;color:var(--ink-3);text-align:right}
+  .tally__bar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:#EFE8D6;margin:12px 0 10px;gap:2px}
+  .tally__bar i{display:block;height:100%;border-radius:99px}
+  .tally__bar i.is-wait{background:var(--green-bright)}
+  .tally__bar i.is-miss{background:#D9CFB8}
+  .tally__bar i.is-win{background:var(--coral)}
+  .tally{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .tally__item{border:1px solid var(--line-2);border-radius:12px;padding:8px 6px;text-align:center;background:#fff}
+  .tally__item .tally__k{display:block;font-size:10.5px;font-weight:800;color:var(--ink-3)}
+  .tally__item .tally__v{display:block;margin-top:2px;font-size:17px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+  .tally__item.is-wait{background:var(--green-soft);border-color:transparent}
+  .tally__item.is-wait .tally__k,.tally__item.is-wait .tally__v{color:#2C7A50}
+  .tally__item.is-miss{background:#F4EFDF;border-color:transparent}
+  .tally__item.is-miss .tally__k,.tally__item.is-miss .tally__v{color:#77806F}
+  .tally__item.is-win{background:var(--coral-soft);border-color:transparent}
+  .tally__item.is-win .tally__k,.tally__item.is-win .tally__v{color:#A8402C}
+  .tally__src{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .tally__src span{font-size:11px;font-weight:700;color:var(--ink-2);background:#F4EFDF;border-radius:8px;padding:3px 8px;font-variant-numeric:tabular-nums}
+  .tally__note{margin-top:9px;font-size:11px;color:var(--ink-3);line-height:1.45}
+
   /* tiny timeline */
   .track{display:flex;align-items:center;gap:0;margin-top:12px}
   .track__dot{width:11px;height:11px;border-radius:50%;background:#DFD8C6;flex:0 0 auto;display:grid;place-items:center}
@@ -394,7 +419,7 @@
 <header class="topbar">
   <div class="topbar__in">
     <div class="brand"><span class="brand__mark">🗂️</span>류주 비서실</div>
-    <div class="stamp"><span class="pulse"></span><span>업데이트 12/04 03:25</span></div>
+    <div class="stamp"><span class="pulse"></span><span>업데이트 12/04 09:15</span></div>
   </div>
 </header>
 
@@ -562,14 +587,14 @@
       <button class="chip" data-jump="win"><span>🎯</span>11번가 5건 발표</button>
       <button class="chip" data-jump="money"><span>💚</span>네이버페이 3,685원</button>
       <button class="chip chip--gold" data-jump="delivery"><span>📈</span>엔키 환불 오늘</button>
-      <button class="chip" data-jump="routine"><span>⚙️</span>새벽 루틴 6건 완료</button>
+      <button class="chip" data-jump="routine"><span>⚙️</span>새벽 루틴 7건 완료</button>
     </div>
   </section>
 
   <!-- ============ TABS ============ -->
   <div class="tabs" role="tablist" aria-label="비서실 항목">
     <button class="tab is-active" role="tab" id="tab-job" aria-controls="panel-job" aria-selected="true" data-tab="job"><span>📌</span>구직<span class="tab__n">13</span></button>
-    <button class="tab" role="tab" id="tab-win" aria-controls="panel-win" aria-selected="false" tabindex="-1" data-tab="win"><span>🎁</span>당첨<span class="tab__n">5</span></button>
+    <button class="tab" role="tab" id="tab-win" aria-controls="panel-win" aria-selected="false" tabindex="-1" data-tab="win"><span>🎁</span>당첨<span class="tab__n">6</span></button>
     <button class="tab" role="tab" id="tab-money" aria-controls="panel-money" aria-selected="false" tabindex="-1" data-tab="money"><span>💰</span>포인트<span class="tab__n">3</span></button>
     <button class="tab" role="tab" id="tab-delivery" aria-controls="panel-delivery" aria-selected="false" tabindex="-1" data-tab="delivery"><span>🔔</span>알림<span class="tab__n">3</span></button>
     <button class="tab" role="tab" id="tab-routine" aria-controls="panel-routine" aria-selected="false" tabindex="-1" data-tab="routine"><span>⚙️</span>루틴<span class="tab__n">1</span></button>
@@ -941,9 +966,35 @@
     <section class="panel" id="panel-win" role="tabpanel" aria-labelledby="tab-win" data-panel="win" hidden>
       <div class="panel__head">
         <span class="panel__title">🎁 체험단 &amp; 설문 당첨 대기</span>
-        <div class="progress"><span class="progress__bar"><i></i></span><span class="ptxt">0 / 5</span></div>
+        <div class="progress"><span class="progress__bar"><i></i></span><span class="ptxt">0 / 6</span></div>
       </div>
       <div class="grid">
+
+        <article class="card span2">
+          <div class="card__top">
+            <span class="tag tag--green">누적 신청</span>
+            <span class="tag tag--gray">12/4 09:15 기준</span>
+          </div>
+          <div class="tally__head">
+            <div class="tally__num"><b>114</b><span>건</span></div>
+            <div class="tally__cap">체험단 · 설문 · 퀴즈 · 댓글<br>지금까지 넣은 전부예요</div>
+          </div>
+          <div class="tally__bar" role="img" aria-label="발표 대기 78건, 미당첨 36건, 당첨 0건">
+            <i class="is-wait" style="width:68.4%"></i>
+            <i class="is-miss" style="width:31.6%"></i>
+            <i class="is-win" style="width:0"></i>
+          </div>
+          <div class="tally">
+            <div class="tally__item is-wait"><span class="tally__k">발표 대기</span><span class="tally__v">78</span></div>
+            <div class="tally__item is-miss"><span class="tally__k">미당첨</span><span class="tally__v">36</span></div>
+            <div class="tally__item is-win"><span class="tally__k">당첨</span><span class="tally__v">0</span></div>
+          </div>
+          <div class="tally__src">
+            <span>11번가 48</span><span>SSG 22</span><span>설문·퀴즈·댓글 44</span>
+          </div>
+          <p class="tally__note">11번가는 48건 중 21건, SSG는 22건 중 13건이 미당첨으로 끝났고 나머지는 발표를 기다려요. 설문은 12/4 06:10 제출한 지역문화진흥원까지 넣은 숫자예요.</p>
+          <label class="done"><input type="checkbox" data-key="win-tally"><span>누적 확인함</span></label>
+        </article>
 
         <article class="card span2">
           <div class="card__top">
@@ -984,16 +1035,17 @@
         <article class="card span2">
           <div class="card__top">
             <span class="tag tag--green">새벽 응모 완료</span>
-            <span class="tag tag--gray">6건</span>
+            <span class="tag tag--gray">7건</span>
           </div>
-          <h2 class="card__title">오늘 새벽에 넣은 6건</h2>
-          <p class="card__meta">설문·퀴즈 5건 + 댓글 이벤트 1건 · 다시 응모할 필요 없어요</p>
+          <h2 class="card__title">오늘 새벽에 넣은 7건</h2>
+          <p class="card__meta">설문·퀴즈 6건 + 댓글 이벤트 1건 · 다시 응모할 필요 없어요</p>
           <ul class="bullets">
-            <li><b>설문·퀴즈 5건</b> — 안양시 10대 뉴스 · 행안부 착한가격업소</li>
+            <li><b>설문·퀴즈 6건</b> — 안양시 10대 뉴스 · 행안부 착한가격업소</li>
             <li>국립중앙도서관 12월호 퀴즈 · 대덕구 십자말풀이 · 부산관광공사 부산처방</li>
+            <li><b>지역문화진흥원 만족도 조사</b> — 06:10 3자 제공 동의까지 넣어 제출 완료 · 발표 12/9</li>
             <li><b>댓글 1건</b> — 식약처 HACCP 유튜브(발표 12/9)</li>
             <li>댓글은 등록 2분 뒤 새로고침해 노출까지 확인했어요</li>
-            <li class="warn">지역문화진흥원 만족도 조사는 3자 제공 동의가 걸려 <b>승인 대기</b>예요(12/5 24:00 마감)</li>
+            <li class="warn">서울 중구 소식지 조사는 구독자 대상이라 확인만 하고 넣지 않았어요</li>
           </ul>
           <label class="done"><input type="checkbox" data-key="win-new"><span>확인함</span></label>
         </article>
@@ -1050,7 +1102,7 @@
             </div>
             <div class="row">
               <div class="row__time">12/9</div>
-              <div class="row__body"><div class="row__name">식약처 HACCP · 남양주시 연말 정산</div><div class="row__desc">투썸 디저트 50명 · 네이버페이 5천원 40명</div></div>
+              <div class="row__body"><div class="row__name">식약처 HACCP · 남양주 · 지역문화진흥원</div><div class="row__desc">투썸 디저트 50명 · 네이버페이 5천원 40명 · 만족도 조사</div></div>
               <div class="row__state"><span class="dd" data-date="2026-12-09">D-5</span></div>
             </div>
             <div class="row">
@@ -1105,7 +1157,6 @@
           <h2 class="card__title">물어보고 진행할 것들</h2>
           <p class="card__meta">동의·가입·경험 조건이 걸려 있어 임의로 넣지 않았어요.</p>
           <ul class="bullets">
-            <li class="warn"><b>지역문화진흥원 만족도 조사</b> — 3자 제공 동의가 필요해요 · <b>내일 12/5 24:00 마감</b></li>
             <li><b>부산시보 12월호 숨은그림 찾기</b> — 12/24 마감 · 정답 표시 사진과 3자 제공 동의가 필요해요</li>
             <li><b>SSG FRIN 오키나와 레드페퍼</b> — 12/7 마감 · 회원 정보 3자 제공 동의 필요</li>
             <li><b>11번가 신규 후보 9건</b> — 설향딸기 · 부사사과 · 누룽지 등, 신청은 승인 후</li>
@@ -1128,20 +1179,20 @@
         <article class="card">
           <div class="card__top">
             <span class="tag tag--green">네이버페이</span>
-            <span class="delta delta--wait">오늘 0원</span>
+            <span class="delta delta--wait">일시중지</span>
           </div>
           <div class="amount"><span class="amount__v">3,685</span><span class="amount__u">원</span></div>
-          <p class="card__meta">12/4 적립 못 함 · 로그인 보안 확인에서 멈춰 12/3 잔액 그대로</p>
+          <p class="card__meta">적립 잠시 멈춤 · 로그인 보안 확인에서 막혀 12/3 잔액 그대로</p>
           <label class="done"><input type="checkbox" data-key="money-naver"><span>확인함</span></label>
         </article>
 
         <article class="card">
           <div class="card__top">
             <span class="tag tag--green">G마켓</span>
-            <span class="delta delta--wait">오늘 0원</span>
+            <span class="delta delta--wait">일시중지</span>
           </div>
           <div class="amount"><span class="amount__v">43</span><span class="amount__u">원</span></div>
-          <p class="card__meta">스마일캐시 · 12/4 출석 못 함(12/3 잔액 그대로)</p>
+          <p class="card__meta">스마일캐시 · 출석 잠시 멈춤(12/3 잔액 그대로)</p>
           <label class="done"><input type="checkbox" data-key="money-gmarket"><span>확인함</span></label>
         </article>
 
@@ -1295,14 +1346,15 @@
             <span class="cd cd--calm" data-until="2026-12-05T03:00:00+09:00" data-past="실행 중">다음 실행</span>
           </div>
           <h2 class="card__title">잠든 사이에 챙겨 둔 것들</h2>
-          <p class="card__meta">오늘 새벽 실행 완료 · 마지막 업데이트 <b>2026-12-04 03:25 KST</b></p>
+          <p class="card__meta">오늘 새벽 실행 완료 · 마지막 업데이트 <b>2026-12-04 09:15 KST</b></p>
           <div class="routine">
-            <div class="routine__row"><span class="routine__ic">🛒</span><div><div class="routine__t">G마켓 출석 체크</div><div class="routine__s">12/4 미출석 · 네이버 로그인 보안 확인에서 멈춤 (43원 유지)</div></div><span class="routine__ok">미출석</span></div>
-            <div class="routine__row"><span class="routine__ic">💚</span><div><div class="routine__t">네이버페이 적립</div><div class="routine__s">오늘 0원 · 같은 로그인 화면에서 중단</div></div><span class="routine__ok">0원</span></div>
-            <div class="routine__row"><span class="routine__ic">🎁</span><div><div class="routine__t">혜택 루틴</div><div class="routine__s">자동 응모 6건(설문·퀴즈 5 + 댓글 1) · 승인 대기 1건</div></div><span class="routine__ok">완료</span></div>
+            <div class="routine__row"><span class="routine__ic">🛒</span><div><div class="routine__t">G마켓 출석 체크</div><div class="routine__s">일시중지 · 로그인 보안 확인에 막혀 멈춰 두었어요 (43원 유지)</div></div><span class="routine__ok">일시중지</span></div>
+            <div class="routine__row"><span class="routine__ic">💚</span><div><div class="routine__t">네이버페이 적립</div><div class="routine__s">일시중지 · 같은 로그인 화면에서 멈춰 3,685원 그대로</div></div><span class="routine__ok">일시중지</span></div>
+            <div class="routine__row"><span class="routine__ic">🎁</span><div><div class="routine__t">혜택 루틴</div><div class="routine__s">자동 응모 7건(설문·퀴즈 6 + 댓글 1) · 승인 대기 0건</div></div><span class="routine__ok">완료</span></div>
             <div class="routine__row"><span class="routine__ic">📋</span><div><div class="routine__t">시험감독관 공고</div><div class="routine__s">포항 남구·북구 신규 공고 0건</div></div><span class="routine__ok">0건</span></div>
-            <div class="routine__row"><span class="routine__ic">🏆</span><div><div class="routine__t">당첨 확인</div><div class="routine__s">어제 11번가 6건·SSG 3건 미당첨 · 오늘 10:00 대기</div></div><span class="routine__ok">완료</span></div>
+            <div class="routine__row"><span class="routine__ic">🏆</span><div><div class="routine__t">당첨 확인</div><div class="routine__s">어제 11번가 6건·SSG 3건 미당첨 · 누적 114건 중 당첨 0</div></div><span class="routine__ok">완료</span></div>
           </div>
+          <p class="tally__note">네이버페이·G마켓 적립은 로그인 보안 확인에 막혀 <b>일시중지</b> 상태예요 — 다시 돌릴 때는 말씀해 주세요. 나머지 혜택 루틴은 매일 새벽 3시에 그대로 돌아가요.</p>
           <label class="done"><input type="checkbox" data-key="routine-check"><span>오늘 루틴 확인함</span></label>
         </article>
 
@@ -1312,7 +1364,7 @@
   </div>
 
   <p class="foot">
-    <b>류주 비서실</b> · 마지막 업데이트 2026-12-04 03:25 KST<br>
+    <b>류주 비서실</b> · 마지막 업데이트 2026-12-04 09:15 KST<br>
     홈 화면에 추가하면 앱처럼 열려요 · 공유 &gt; 홈 화면에 추가
   </p>
 </main>
